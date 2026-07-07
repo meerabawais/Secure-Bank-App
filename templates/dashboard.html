@@ -1,0 +1,26 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="container">
+    <h2>Welcome {{ username }}</h2>
+
+    <p><strong>Balance:</strong> {{ balance }}</p>
+
+    <h3>Post Comment (XSS Test)</h3>
+
+    <form method="POST" action="/comment">
+        <input name="comment" placeholder="Write something...">
+        <button>Post</button>
+    </form>
+
+    {% if mode == "insecure" %}
+
+         {{ comment | safe }}
+
+    {% else %}
+
+          {{ comment | e }}
+
+    {% endif %}
+
+    <a href="/transfer">Transfer Money</a>
+</div>

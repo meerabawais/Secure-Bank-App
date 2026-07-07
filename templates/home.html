@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <title>FM_Bank</title>
+</head>
+
+<body class="bg-dark text-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black px-4">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="/">
+    
+    <img src="{{ url_for('static', filename='bank_logo.png') }}"
+         width="40"
+         height="40"
+         class="me-2">FM_Bank</a>
+        
+    <!-- Right Side -->
+    <div class="ms-auto d-flex align-items-center gap-3">
+
+        <!-- Current Mode -->
+        <h5 class="mb-0">
+            Current Mode:
+
+            {% if mode == "insecure" %}
+                <span class="badge bg-danger">
+                    INSECURE 🔴
+                </span>
+            {% else %}
+                <span class="badge bg-success">
+                    SECURE 🟢
+                </span>
+            {% endif %}
+        </h5>
+
+        <!-- Buttons -->
+        <a href="/login" class="btn btn-outline-light">
+            Login
+        </a>
+
+        <a href="/register" class="btn btn-primary">
+            Register
+        </a>
+    </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="container py-5">
+        <div class="row align-items-center min-vh-75">
+            <div class="col-md-6">
+                <h1 class="display-3 fw-bold">
+                    FM_Bank
+                </h1>
+
+                <p class="lead mt-4">
+                    A Banking Security Demonstration System
+                    showcasing SQL Injection, XSS, CSRF,
+                    AES Encryption, SHA-512 Hashing,
+                    Authentication and Session Security.
+                </p>
+
+                <div class="mt-4">
+                    <a href="/login" class="btn btn-primary btn-lg me-3">
+                        Get Started
+                    </a>
+
+                    <a href="/dashboard" class="btn btn-outline-light btn-lg me-3">
+                        Dashboard
+                    </a>
+
+                    <a href="/toggle_mode" class="btn btn-warning btn-lg"> Switch Mode</a>
+                </div>
+            </div>
+
+            <div class="col-md-6 text-center">
+                <img src="static/human.png"
+                     class="img-fluid"
+                     width="350">
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Features -->
+    <div class="container pb-5">
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="card bg-secondary text-light h-100">
+                    <div class="card-body">
+                        <h3>SQL Injection</h3>
+                        <p>Demonstration of authentication bypass using malicious SQL queries.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card bg-secondary text-light h-100">
+                    <div class="card-body">
+                        <h3>XSS Attack</h3>
+                        <p>Cross-site scripting attack using JavaScript payload injection.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card bg-secondary text-light h-100">
+                    <div class="card-body">
+                        <h3>CSRF Attack</h3>
+                        <p>Unauthorized transfer requests through forged forms.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

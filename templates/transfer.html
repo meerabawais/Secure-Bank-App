@@ -1,0 +1,11 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="container">
+    <h2>Transfer Money</h2>
+
+    <form method="POST">
+        <input name="to" placeholder="Send to">
+        <input name="amount" placeholder="Amount">
+        <button type="submit">Send</button>
+    </form>
+</div>
